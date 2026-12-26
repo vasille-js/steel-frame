@@ -2,9 +2,9 @@ name: CoverAlls Tests
 
 on:
   push:
-    branches: [v5]
+    branches: [v7-releases]
   pull_request:
-    branches: [v5]
+    branches: [v7-releases]
 
 jobs:
   test-and-coveralls:
