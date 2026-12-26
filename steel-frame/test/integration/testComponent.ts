@@ -24,6 +24,7 @@ export function testComponent<Out>(
     global.document = page.window.document;
     global.location = page.window.location;
     global.HTMLElement = page.window.HTMLElement;
+    global.SVGElement = page.window.SVGElement;
 
     const runner = new WebRunner(page.window.document);
     const root = new AppNode<Node, Element, object>(page.window.document.body, runner as any);

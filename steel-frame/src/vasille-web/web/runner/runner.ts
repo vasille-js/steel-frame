@@ -96,12 +96,17 @@ export class WebTag<Options extends WebTagOptions, RunnerT extends WebRunner<Opt
             throw internalError("wrong Tag constructor call");
         }
 
-        const node = this.r.document.createElement(name);
+        const doc = this.r.document;
+        const parent = this.parent;
+        const node =
+            name === "svg" || (parent.node instanceof SVGElement && parent.node.tagName !== "foreignObject")
+                ? doc.createElementNS("http://www.w3.org/2000/svg", name)
+                : doc.createElement(name);
         const options = this.options;
 
         this.node = node;
         this.applyOptions(options);
-        this.parent.appendNode(node);
+        parent.appendNode(node);
         options.l?.(this);
 
         const destructor = options.k?.(node);

@@ -641,9 +641,9 @@ export interface MaskAttrs extends ContainerAttrs, ClipPath, Size, ViewBox {
     maskUnits: Units;
 }
 
-export interface Metadata extends Attrs {}
+export interface MetadataAttrs extends Attrs {}
 
-export interface MPath extends Attrs, Href {
+export interface MPathAttrs extends Attrs, Href {
     systemLanguage: string;
 }
 

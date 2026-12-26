@@ -17,3 +17,4 @@ global.window = page.window;
 global.document = page.window.document;
 global.location = page.window.location;
 global.HTMLElement = page.window.HTMLElement;
+global.SVGElement = page.window.SVGElement;

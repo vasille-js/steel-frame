@@ -12,6 +12,7 @@ export function page() {
     `);
 
     global.HTMLElement = page.window.HTMLElement;
+    global.SVGElement = page.window.SVGElement;
     global.customElements = page.window.customElements;
     global.document = page.window.document;
     global.CustomEvent = page.window.CustomEvent;

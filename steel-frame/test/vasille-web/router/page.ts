@@ -14,6 +14,7 @@ export function page(url?: string) {
     );
 
     global.HTMLElement = page.window.HTMLElement;
+    global.SVGElement = page.window.SVGElement;
 
     return page.window;
 }

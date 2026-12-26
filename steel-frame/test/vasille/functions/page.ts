@@ -16,6 +16,7 @@ export function createNode() {
     const node = new Fragment<Node, Element, TagOptions>(app);
 
     global.HTMLElement = page.window.HTMLElement;
+    global.SVGElement = page.window.SVGElement;
 
     return [node, page.window] as const;
 }
