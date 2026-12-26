@@ -122,7 +122,8 @@ All of these are supported:
 - [x] Add CSS support (define styles in components).
 - [x] Add router.
 - [x] Add SSG (static site generation).
-- [ ] Develop tools extension for debugging (WIP).
+- [ ] Finish the V7 update (active WIP).
+- [ ] Develop tools extension for debugging (WIP, paused until V7 update is done).
 - [ ] Add SSR (server side rendering).
 
 ## Change log
@@ -133,60 +134,61 @@ We respect semantic versioning:
 - A minor version is increased when we add functionality.
 - Patch version is increased when we fix bugs.
 
-### 7.0 - 7.2
+### 7.0 - 7.3
 
-- Add `debounced` and `field` functions, which extend the reativity system.
+- Add `debounced` and `field` functions, which extend the reactivity system.
 - Add `Zombie` component, it keeps HTML elements alive some time after destruction.
 - Add `abortSignal` to cancel fetch requests and timers when component is destroyed.
-- Renamed `ref` to `state`, `bind` to `live`, `watch` to `effect`, depracated `calculate`.
+- Renamed `ref` to `state`, `bind` to `live`, `watch` to `effect`, deprecated `calculate`.
 - Add `safeState`, `safeLive`, `safeInit` functions, they make the JSX much safer.
 - `callback` handler can return cleanup function.
 - Navigation paths are now checked in compile time, missing paths are reported.
 - Injected dependencies now are tracked in compile time, missing dependencies are reported.
 - Support for wrapper in router, it can provide global dependencies.
-- Reactive members are forbidden in live expressions. **[API change]**
-- Reactive values are not unwrapped automatically, need `unwrap` call. **[API change]**
-- Reactivity breaking is now reported in compile time. **[API change]**
+- Reactive members are forbidden in live expressions. **(API change)**
+- Reactive values are not unwrapped automatically, need `unwrap` call. **(API change)**
+- Reactivity breaking is now reported in compile time. **(API change)**
 - Writing to reactive states from effects is restricted,
-  workaround with `bypassWriteRestriction`. **[API change]**
-- New reactivity marks `r_` & `wr_` insted of `$`,
-  workaround with `v4-naming` compilation flag. **[API change]**
-- Component files have strict structure (imports, export, helpers, CSS). **[API change]**
+  workaround with `bypassWriteRestriction`. **(API change)**
+- New reactivity marks `r_` & `wr_` instead of `$`,
+  workaround with `v4-naming` compilation flag. **(API change)**
+- Component files have strict structure (imports, export, helpers, CSS). **(API change)**
 - `7.1`: Add support for ARIA attributes.
 - `7.2`: Add tracking of the builtin models size. Reactive array/set/map can be converted into a builtin model.
+- `7.3`: Add support for SVG tags.
 
 ### 6.0 RC (never released)
 
 - Add `QueueRenderer`, `ArrayView`, `ArrayModelView`, `SetModelView`, `MapModelView`, `Iterate` and `ForEach` components.
-- `const a = []` is not implicit array model, use explicit `arrayModel`. **[API change]**
+- `const a = []` is not implicit array model, use explicit `arrayModel`. **(API change)**
 
 ### 5.0 - 5.1
 
 - Add support for context and dependencies injection.
 - New developement direction: `fault tolerant`.
-- Renamed to `steel-frame`. **[API change]**
-- Removed `forward` and `backward` functions. **[API change]**
-- Removed `Debug` component. **[API change]**
+- Renamed to `steel-frame`. **(API change)**
+- Removed `forward` and `backward` functions. **(API change)**
+- Removed `Debug` component. **(API change)**
 - Add support for web components compile target `web build components`.
   _Web components as custom tags are supported in any version._
 
 ### 4.0 - 4.3
 
 - Initial version of the framework with file based routing and building scripts (`web dev` and `web build spa`).
-- Reactive values naming switched to `$` prefix. **[API change]**
+- Reactive values naming switched to `$` prefix. **(API change)**
 - `4.1` Added SSG (static site generation) as build option `web build static`.
 - `4.2` Add support for inlined conditions in JSX, binary `&&` and ternary `?:` operator.
 - `4.3` Add new function `safe` which make functions safe, errors are reported automatically.
 
 ### 3.0 - 3.2
 
-- Switch to a babel plugin to compile components code. **[API change]**
+- Switch to a babel plugin to compile components code. **(API change)**
 - 100% of the code has been covered with unit tests.
 - New development direction: `keep it simple`.
 
 ### 2.0 - 2.3
 
-- Introduces components compilation via a typescript plugin. **[API change]**
+- Introduces components compilation via a TypeScript plugin. **(API change)**
 - New development direction: `write less, do more`.
 
 ### 1.0 - 1.2
